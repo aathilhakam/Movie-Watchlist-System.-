@@ -25,7 +25,7 @@
     "posterUrl": "https://images.openai.com/static-rsc-4/l-cFmgytLAcfJWc4-WXZrUKExc37KxYncGjPxq_f5RNv2wNRKQ-z0YLq6zMmBWdNmAO4h9tg9jhu2NdEJ9uYF_yp9M0ZdjLFtkVkZeIY4jUJuRnmyjh9x444lYuzQ8SAzLlkRsLD54uis2Oxqc2XMyiIM7YxAq9Z4X5EN_3b4szVeZOoRTQRdrZfUOOba28M?purpose=fullsize",
     "description": "Paul Atreides joins forces with Chani and the Fremen people to fight against those who destroyed his family. As he faces powerful enemies and difficult decisions, Paul must decide the future of an entire universe.\n\nMain cast: Timothée Chalamet, Zendaya, Rebecca Ferguson, Austin Butler, Florence Pugh.",
     "status": "WATCHING",
-    "rating": 9,
+    "rating": 8,
     "review": "An incredible science-fiction experience with breathtaking cinematography, amazing world-building and powerful performances. A must-watch for sci-fi fans.",
     "favorite": false,
     "addedAt": "2026-12-18T05:53:49.903Z",
@@ -224,22 +224,6 @@
     "watchedAt": null
   },
   {
-    "id": "1ebc76a0-9611-450c-9c2e-e1741b260dc7",
-    "title": "Michael",
-    "year": 2026,
-    "genre": "Biography, Drama, Music",
-    "duration": 128,
-    "director": "Antoine Fuqua",
-    "posterUrl": "https://m.media-amazon.com/images/M/MV5BNzllNmRlN2EtMDQyOC00ODJjLTg4OWQtZDNmNGU3YzlkNjc1XkEyXkFqcGc%40._V1_.jpg",
-    "description": "Michael Jackson’s journey follows his rise from a young performer in the Jackson Five to an international music superstar. Joseph Jackson and Katherine Jackson play important roles in his story.",
-    "status": "WATCHED",
-    "rating": 9,
-    "review": "A wonderful musical biography with impressive performances and iconic music. Very enjoyable for music lovers.",
-    "favorite": false,
-    "addedAt": "2026-12-18T06:56:55.107Z",
-    "watchedAt": "2026-12-18T06:56:55.107Z"
-  },
-  {
     "id": "736bd2fd-cbad-4722-8e4f-5d42bb35e0b7",
     "title": "Send Help",
     "year": 2026,
@@ -267,7 +251,7 @@
     "status": "WATCHED",
     "rating": 9,
     "review": "A fantastic superhero movie with great action and character development. The team chemistry makes it especially entertaining.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": "2026-12-18T06:56:55.107Z"
   },
@@ -299,7 +283,7 @@
     "status": "PLANNED",
     "rating": null,
     "review": "The friendship between Hiccup and Toothless looks heartwarming. I am excited to experience this fantasy adventure.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": null
   },
@@ -363,7 +347,7 @@
     "status": "PLANNED",
     "rating": null,
     "review": "The connection to the John Wick universe makes this movie particularly interesting. I am looking forward to the action scenes.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": null
   },
@@ -411,7 +395,7 @@
     "status": "WATCHING",
     "rating": 8,
     "review": "A unique and disturbing movie with an original concept. The performances and visual storytelling are outstanding.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": null
   },
@@ -443,7 +427,7 @@
     "status": "WATCHED",
     "rating": 8,
     "review": "A gripping sports drama with strong performances, emotional tension and an interesting love triangle.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": "2026-12-18T06:56:55.107Z"
   },
@@ -475,7 +459,7 @@
     "status": "WATCHED",
     "rating": 9,
     "review": "A fantastic science-fiction adventure with impressive CGI, beautiful environments and a thought-provoking storyline.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": "2026-12-18T06:56:55.107Z"
   },
@@ -491,7 +475,7 @@
     "status": "PLANNED",
     "rating": null,
     "review": "The creepy atmosphere and mysterious storyline make this a promising horror thriller. I am excited to watch it.",
-    "favorite": false,
+    "favorite": true,
     "addedAt": "2026-12-18T06:56:55.107Z",
     "watchedAt": null
   },

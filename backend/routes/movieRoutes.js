@@ -1,7 +1,6 @@
 import { Router } from 'express';
-import { randomUUID } from 'node:crypto';
 import { readMovies, writeMovies } from '../services/movieStore.js';
-import { statuses, validateMovie } from '../utils/validation.js';
+import { authorizeMovieDeletion, consumeMovieDeletionAuthorization } from '../services/deleteAuthorization.js';
 
 const router = Router();
 const fail = (res, status, message, details) => res.status(status).json({ error: message, ...(details ? { details } : {}) });
@@ -27,39 +26,27 @@ router.get('/:id', async (req, res, next) => {
   catch (error) { next(error); }
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/:id/deletion-authorization', async (req, res, next) => {
   try {
-    const errors = validateMovie(req.body);
-    if (Object.keys(errors).length) return fail(res, 400, 'Please correct the movie details.', errors);
-    const movies = await readMovies();
-    const now = new Date().toISOString();
-    const status = req.body.status ?? 'PLANNED';
-    const movie = { id: randomUUID(), title: req.body.title.trim(), year: Number(req.body.year), genre: req.body.genre.trim(), duration: Number(req.body.duration), director: req.body.director?.trim() ?? '', posterUrl: req.body.posterUrl?.trim() ?? '', description: req.body.description?.trim() ?? '', status, rating: req.body.rating === '' || req.body.rating == null ? null : Number(req.body.rating), review: req.body.review?.trim() ?? '', favorite: req.body.favorite ?? false, addedAt: now, watchedAt: status === 'WATCHED' ? (req.body.watchedAt || now) : null };
-    movies.push(movie); await writeMovies(movies); res.status(201).json(movie);
-  } catch (error) { next(error); }
-});
-
-router.put('/:id', async (req, res, next) => {
-  try {
-    const errors = validateMovie(req.body, { partial: true });
-    if (Object.keys(errors).length) return fail(res, 400, 'Please correct the movie details.', errors);
-    const movies = await readMovies(); const index = movies.findIndex((m) => m.id === req.params.id);
-    if (index < 0) return fail(res, 404, 'Movie not found.');
-    const old = movies[index]; const nextMovie = { ...old, ...req.body };
-    for (const key of ['title','genre','director','posterUrl','description','review']) if (typeof nextMovie[key] === 'string') nextMovie[key] = nextMovie[key].trim();
-    if (req.body.year !== undefined) nextMovie.year = Number(req.body.year);
-    if (req.body.duration !== undefined) nextMovie.duration = Number(req.body.duration);
-    if (req.body.rating !== undefined) nextMovie.rating = req.body.rating === '' || req.body.rating === null ? null : Number(req.body.rating);
-    if (nextMovie.status === 'WATCHED' && old.status !== 'WATCHED') nextMovie.watchedAt = req.body.watchedAt || new Date().toISOString();
-    else if (nextMovie.status !== 'WATCHED') nextMovie.watchedAt = null;
-    else if (req.body.watchedAt !== undefined) nextMovie.watchedAt = req.body.watchedAt || null;
-    movies[index] = nextMovie; await writeMovies(movies); res.json(nextMovie);
+    if (!(await readMovies()).some((movie) => movie.id === req.params.id)) return fail(res, 404, 'Movie not found.');
+    const result = authorizeMovieDeletion(req.params.id, req.body?.password, req.ip);
+    if (result.status !== 200) return fail(res, result.status, result.error);
+    res.json({ token: result.token, expiresAt: result.expiresAt });
   } catch (error) { next(error); }
 });
 
 router.delete('/:id', async (req, res, next) => {
-  try { const movies = await readMovies(); const remaining = movies.filter((m) => m.id !== req.params.id); if (movies.length === remaining.length) return fail(res, 404, 'Movie not found.'); await writeMovies(remaining); res.status(204).end(); }
+  try {
+    const token = req.get('x-delete-authorization') || req.get('authorization')?.replace(/^Bearer\s+/i, '');
+    const authorization = consumeMovieDeletionAuthorization(req.params.id, token);
+    if (authorization.status !== 200) return fail(res, authorization.status, authorization.error);
+    const movies = await readMovies();
+    const remaining = movies.filter((movie) => movie.id !== req.params.id);
+    if (movies.length === remaining.length) return fail(res, 404, 'Movie not found.');
+    await writeMovies(remaining);
+    res.json({ message: 'Movie deleted successfully.' });
+  }
   catch (error) { next(error); }
 });
 
-export { router as movieRouter, statuses };
+export { router as movieRouter };

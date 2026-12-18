@@ -3,8 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.resolve(root, '../data');
-const dataFile = path.join(dataDir, 'movies.json');
+const defaultDataDir = path.resolve(root, '../data');
+const dataFile = process.env.MOVIE_DATA_FILE || path.join(defaultDataDir, 'movies.json');
+const dataDir = path.dirname(dataFile);
 let writes = Promise.resolve();
 
 export async function readMovies() {
