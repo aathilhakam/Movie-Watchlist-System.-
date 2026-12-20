@@ -1,9 +1,7 @@
 import { Router } from 'express';
-import { readMovies, writeMovies } from '../services/movieStore.js';
-import { authorizeMovieDeletion, consumeMovieDeletionAuthorization } from '../services/deleteAuthorization.js';
+import { readMovies } from '../services/movieStore.js';
 
 const router = Router();
-const fail = (res, status, message, details) => res.status(status).json({ error: message, ...(details ? { details } : {}) });
 
 router.get('/', async (req, res, next) => {
   try {
@@ -22,30 +20,7 @@ router.get('/', async (req, res, next) => {
 });
 
 router.get('/:id', async (req, res, next) => {
-  try { const movie = (await readMovies()).find((m) => m.id === req.params.id); movie ? res.json(movie) : fail(res, 404, 'Movie not found.'); }
-  catch (error) { next(error); }
-});
-
-router.post('/:id/deletion-authorization', async (req, res, next) => {
-  try {
-    if (!(await readMovies()).some((movie) => movie.id === req.params.id)) return fail(res, 404, 'Movie not found.');
-    const result = authorizeMovieDeletion(req.params.id, req.body?.password, req.ip);
-    if (result.status !== 200) return fail(res, result.status, result.error);
-    res.json({ token: result.token, expiresAt: result.expiresAt });
-  } catch (error) { next(error); }
-});
-
-router.delete('/:id', async (req, res, next) => {
-  try {
-    const token = req.get('x-delete-authorization') || req.get('authorization')?.replace(/^Bearer\s+/i, '');
-    const authorization = consumeMovieDeletionAuthorization(req.params.id, token);
-    if (authorization.status !== 200) return fail(res, authorization.status, authorization.error);
-    const movies = await readMovies();
-    const remaining = movies.filter((movie) => movie.id !== req.params.id);
-    if (movies.length === remaining.length) return fail(res, 404, 'Movie not found.');
-    await writeMovies(remaining);
-    res.json({ message: 'Movie deleted successfully.' });
-  }
+  try { const movie = (await readMovies()).find((m) => m.id === req.params.id); movie ? res.json(movie) : res.status(404).json({ error: 'Movie not found.' }); }
   catch (error) { next(error); }
 });
 
