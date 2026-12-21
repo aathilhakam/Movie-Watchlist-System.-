@@ -7,7 +7,7 @@ import { readMovies } from './services/movieStore.js';
 
 export const app = express();
 app.set('trust proxy', 1);
-app.use(cors({ origin: ['https://movie-watchlist-system.vercel.app', 'http://localhost:5173'] })); app.use(express.json({ limit: '1mb' }));
+app.use(cors({ origin: ['https://movie-watchlist-system.vercel.app', 'http://localhost:5173', 'http://localhost:5174'] })); app.use(express.json({ limit: '1mb' }));
 app.use('/api', (req, res, next) => {
   if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return next();
   const pathname = req.path;
